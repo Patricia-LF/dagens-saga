@@ -25,6 +25,10 @@ router.use((req, res, next) => {
 // Drafts are never touched (status must be scheduled), and neither are future dates.
 // Stories are never generated here (see constraints.md).
 router.get("/publish", async (_req, res) => {
+  // Plain read so Supabase registers database activity even when nothing changes
+  await prisma.$queryRaw`SELECT 1`;
+  const storyCount = await prisma.story.count();
+
   const result = await prisma.story.updateMany({
     where: { status: "scheduled", scheduledDate: { lte: todayInStockholm() } },
     data: { status: "published" },
@@ -32,10 +36,16 @@ router.get("/publish", async (_req, res) => {
 
   // Shows up in Vercel's runtime logs, so each night's run can be checked afterwards
   console.log(
-    `Cron publish: ${result.count} stories changed from scheduled to published`,
+    `Cron publish: ${result.count} stories changed from scheduled to published (${storyCount} stories total)`,
   );
 
   res.json({ published: result.count });
+});
+
+// Lightweight keep-alive so Supabase sees a second database request each day
+router.get("/keep-alive", async (_req, res) => {
+  await prisma.$queryRaw`SELECT 1`;
+  res.json({ ok: true });
 });
 
 export default router;
