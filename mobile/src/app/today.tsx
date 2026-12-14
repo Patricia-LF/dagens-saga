@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import { ContentBox } from "@/components/content-box";
-import { fonts } from "@/constants/theme";
 import { getTodaysStory, Story } from "@/api/stories";
 import { LoadingIndicator } from "@/components/loading-indicator";
 import { MessageBox } from "@/components/message-box";
 import { StoryReader } from "@/components/story-reader";
 
 export default function TodayScreen() {
+  const router = useRouter();
   // undefined = loading, null = no story today, Story = today's story
   const [story, setStory] = useState<Story | null | undefined>(undefined);
   const [failed, setFailed] = useState(false);
@@ -50,7 +51,11 @@ export default function TodayScreen() {
   // No story scheduled for today
   if (story === null) {
     return (
-      <MessageBox message="Ingen saga publicerad idag ännu. Kika gärna i biblioteket!" />
+      <MessageBox
+        message="Ingen saga publicerad idag ännu. Kika gärna i biblioteket!"
+        actionLabel="Till biblioteket"
+        onAction={() => router.push("/library")}
+      />
     );
   }
 
