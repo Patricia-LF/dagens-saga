@@ -34,7 +34,13 @@ export function MessageBox({ message, actionLabel, onAction }: Props) {
         {actionLabel && onAction && (
           <Pressable
             onPress={onAction}
-            style={[styles.button, { backgroundColor: theme.colors.pill }]}
+            style={[
+              styles.button,
+              {
+                backgroundColor: theme.colors.pill,
+                borderColor: theme.colors.pillText,
+              },
+            ]}
             accessibilityRole="button"
           >
             <Text
@@ -69,6 +75,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 20,
     borderRadius: 999,
+    borderWidth: 2,
   },
   buttonText: {
     fontFamily: fonts.bodyBold,
