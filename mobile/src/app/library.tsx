@@ -96,12 +96,22 @@ export default function LibraryScreen() {
   return (
     <View style={styles.screen}>
       <ContentBox fill>
+        <Text
+          accessibilityRole="header"
+          style={[
+            styles.pageTitle,
+            { color: theme.colors.text, fontSize: rem(2) },
+          ]}
+        >
+          Bibliotek
+        </Text>
+
         <View style={styles.filterRow}>
           <Text
             accessibilityRole="header"
             style={[
               styles.heading,
-              { color: theme.colors.text, fontSize: rem(1.5) },
+              { color: theme.colors.text, fontSize: rem(1.25) },
             ]}
           >
             {filter === "favorites" ? "Mina favoriter" : "Alla sagor"}
@@ -252,6 +262,11 @@ const styles = StyleSheet.create({
     minHeight: 44,
     alignItems: "center",
     justifyContent: "center",
+  },
+  pageTitle: {
+    fontFamily: fonts.heading,
+    marginBottom: 8,
+    textAlign: "center",
   },
   heading: { fontFamily: fonts.heading, flexShrink: 1 },
   emptyText: { fontFamily: fonts.body, textAlign: "left", marginTop: 24 },
