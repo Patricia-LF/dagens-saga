@@ -37,6 +37,7 @@ export type Theme = {
     surfaceStrong: string; // content box on reading pages (everything except the start page)
     panel: string; // the large panel behind everything (wide screens only)
     pill: string; // menu buttons
+    pillHover: string; // hover on menu buttons
     pillText: string;
     toggle: string; // selected toggle (reading mode, day/night)
     toggleText: string;
@@ -56,7 +57,8 @@ export const lightTheme: Theme = {
     surface: "rgba(254, 243, 199, 0.7)",
     surfaceStrong: "rgba(254, 243, 199, 0.95)",
     panel: "rgba(71, 71, 71, 0.31)",
-    pill: "#fdeca866",
+    pill: "rgba(253, 236, 168, 0.6)",
+    pillHover: "rgba(253, 236, 168, 0.9)",
     pillText: "#6b21a8",
     toggle: "#e9a3f8",
     toggleText: "#4b0082",
@@ -109,7 +111,8 @@ export const darkTheme: Theme = {
     surface: "rgba(59, 90, 130, 0.55)",
     surfaceStrong: "rgba(24, 46, 72, 0.95)",
     panel: "rgba(0, 0, 0, 0.5)",
-    pill: "rgba(61, 111, 155, 0.4)",
+    pill: "rgba(61, 111, 155, 0.5)",
+    pillHover: "rgba(61, 111, 155, 0.9)",
     pillText: "#fef9c3",
     toggle: "#6a5ef0",
     toggleText: "#fff8dc",

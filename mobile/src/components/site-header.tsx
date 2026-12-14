@@ -45,11 +45,14 @@ export function SiteHeader({ showNav, isWide, layout = "stacked" }: Props) {
             onPress={() => router.navigate(item.href)}
             accessibilityRole="link"
             accessibilityState={{ selected: active }}
-            style={[
+            style={({ hovered }) => [
               styles.pill,
               {
-                backgroundColor: theme.colors.pill,
+                backgroundColor: hovered
+                  ? theme.colors.pillHover
+                  : theme.colors.pill,
                 paddingHorizontal: rem(1.375),
+                borderColor: active ? theme.colors.pillText : "transparent",
               },
             ]}
           >
@@ -117,6 +120,7 @@ const styles = StyleSheet.create({
   pill: {
     paddingVertical: 10,
     borderRadius: 999, // fully rounded ends
+    borderWidth: 2,
   },
   pillText: {
     fontFamily: fonts.heading,
