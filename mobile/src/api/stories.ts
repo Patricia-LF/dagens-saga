@@ -9,26 +9,45 @@ export type Story = {
   imageUrl: string | null;
 };
 
+// How long to wait for the backend before giving up
+const REQUEST_TIMEOUT_MS = 10_000;
+
 // The archive list only gets the fields it shows, not the whole story
 export type StorySummary = Pick<
   Story,
   "id" | "title" | "scheduledDate" | "source" | "imageUrl"
 >;
 
-// Fetches JSON from the backend. Returns null on 404, throws on other errors.
+// Fetches JSON from the backend. Returns null on 404, throws on other errors
+// and when the backend doesn't answer in time.
 async function getJson<T>(path: string): Promise<T | null> {
   if (!API_URL) {
     throw new Error("EXPO_PUBLIC_API_URL is not set. Add it to mobile/.env.");
   }
 
-  const response = await fetch(`${API_URL}${path}`);
+  // Abort the request if it takes too long, so the screen shows the error
+  // message and "Försök igen" instead of loading forever
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(new Error(`Request to ${path} timed out`)),
+    REQUEST_TIMEOUT_MS,
+  );
 
-  if (response.status === 404) return null;
-  if (!response.ok) {
-    throw new Error(`Request to ${path} failed (status ${response.status})`);
+  try {
+    const response = await fetch(`${API_URL}${path}`, {
+      signal: controller.signal,
+    });
+
+    if (response.status === 404) return null;
+    if (!response.ok) {
+      throw new Error(`Request to ${path} failed (status ${response.status})`);
+    }
+
+    return (await response.json()) as T;
+  } finally {
+    // Stop the timer whether the request worked or not
+    clearTimeout(timeout);
   }
-
-  return (await response.json()) as T;
 }
 
 // Returns today's story from the backend, or null if there is none
