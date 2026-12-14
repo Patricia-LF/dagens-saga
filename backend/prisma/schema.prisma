@@ -24,27 +24,27 @@ enum StoryTier {
 }
 
 model Story {
-  id            Int         @id @default(autoincrement())
-  title         String
-  body          String
-  
+  id    Int    @id @default(autoincrement())
+  title String
+  body  String
+
   // Calendar date in Europe/Stockholm. Null for drafts that are not scheduled yet.
   scheduledDate DateTime?   @unique @db.Date
   status        StoryStatus @default(draft)
   source        StorySource @default(ai)
-  
+
   // Prepared but unused.
-  tier          StoryTier   @default(free)
-  imageUrl      String?
-  
-  // Used later to avoid repeating characters across stories.
-  characters    String[]    @default([])
+  tier     StoryTier @default(free)
+  imageUrl String?
+
+  // Used to avoid repeating characters across stories.
+  characters String[] @default([])
 
   // Theme from src/ai/themes.ts, so the batch script can skip themes already used.
   // Null for handwritten stories and stories made before this field existed.
-  theme         String?
-  createdAt    DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  theme     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("stories")
 }

@@ -69,13 +69,4 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     paddingBottom: 8,
   },
-  centered: {
-    flexGrow: 1,
-    flexShrink: 1,
-    paddingBottom: 40,
-  },
-  message: {
-    fontFamily: fonts.body,
-    textAlign: "center",
-  },
 });
